@@ -1,3 +1,4 @@
+import Pic from "@/components/Pic";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/icons";
@@ -64,10 +65,10 @@ export default async function CompanyPage({ params }: Props) {
           </div>
           {isProps && (
             <div className="slants wide">
-              <img src="/images/house-pool.jpg" alt="Modern white villa with a pool" loading="lazy" />
-              <img src="/images/house-dusk.jpg" alt="Contemporary home lit at dusk" loading="lazy" />
-              <img src="/images/site.jpg" alt="Builders on a large construction site" loading="lazy" />
-              <img src="/images/plans.jpg" alt="Architect drawing building plans" loading="lazy" />
+              <Pic src="/images/house-pool.jpg" alt="Modern white villa with a pool" sizes="(max-width: 900px) 30vw, 260px" />
+              <Pic src="/images/house-dusk.jpg" alt="Contemporary home lit at dusk" sizes="(max-width: 900px) 30vw, 260px" />
+              <Pic src="/images/site.jpg" alt="Builders on a large construction site" sizes="(max-width: 900px) 30vw, 260px" />
+              <Pic src="/images/plans.jpg" alt="Architect drawing building plans" sizes="(max-width: 900px) 30vw, 260px" />
             </div>
           )}
 

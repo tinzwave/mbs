@@ -1,11 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { Arrow } from "./icons";
 import { SHORT_NAMES, reducedMotion } from "./data";
 
 const LEN = 4; // seconds of hero video per company
 
+const MOBILE = "(max-width: 700px)";
+
 export default function Hero() {
+  // The poster is the first thing people see: fetch it straight away.
+  preload("/images/hero-poster.webp", { as: "image", fetchPriority: "high" });
+
   const video = useRef<HTMLVideoElement>(null);
   const chaps = useRef<(HTMLButtonElement | null)[]>([]);
   const [paused, setPaused] = useState(false);
@@ -13,9 +19,12 @@ export default function Hero() {
   useEffect(() => {
     const v = video.current!;
     v.muted = true; // React doesn't render `muted` during SSR; set it before playing
-    if (reducedMotion()) v.pause();
-    else v.play().catch(() => {});
-    setPaused(v.paused);
+    // Start the film only once the rest of the page has loaded, so it never competes with
+    // the text, fonts and poster for bandwidth. Until then the poster shows.
+    const start = () => { if (!reducedMotion()) v.play().catch(() => {}); };
+    if (reducedMotion()) setPaused(true);
+    else if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
 
     // The company index follows the video. Updated directly on the DOM to avoid 60fps re-renders.
     let raf = 0;
@@ -30,7 +39,7 @@ export default function Hero() {
       raf = requestAnimationFrame(paint);
     };
     paint();
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("load", start); };
   }, []);
 
   const toggle = () => {
@@ -43,16 +52,18 @@ export default function Hero() {
     <section className="hero" id="top">
       <video
         ref={video}
-        autoPlay
         muted
         loop
         playsInline
-        poster="/images/hero-poster.jpg"
-        src="/videos/hero.mp4"
+        preload="none"
+        poster="/images/hero-poster.webp"
         aria-hidden="true"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
-      />
+      >
+        <source src="/videos/hero-480.mp4" type="video/mp4" media={MOBILE} />
+        <source src="/videos/hero.mp4" type="video/mp4" />
+      </video>
       <div className="shade"></div>
       <div className="wrap hcopy">
         <h1>One vision.<br />Many solutions.<br /><em>Endless impact.</em></h1>

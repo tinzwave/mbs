@@ -1,3 +1,4 @@
+import Pic from "@/components/Pic";
 import type { Metadata } from "next";
 import MediaGallery, { type Clip } from "@/components/MediaGallery";
 import { PageHero, Cta } from "@/components/sections";
@@ -56,7 +57,7 @@ export default function MediaPage() {
           <div className="head"><div><p className="eyebrow">Photography</p><h2>Gallery</h2></div></div>
           <div className="mgrid">
             {PHOTOS.map(([src, alt], i) => (
-              <figure key={src} className={`mtile${i === 0 ? " big" : ""}`}><img src={src} alt={alt} loading="lazy" /></figure>
+              <figure key={src} className={`mtile${i === 0 ? " big" : ""}`}><Pic src={src} alt={alt} sizes={i === 0 ? "(max-width: 700px) 100vw, 66vw" : "(max-width: 700px) 100vw, 33vw"} /></figure>
             ))}
           </div>
         </div>

@@ -1,4 +1,5 @@
 "use client";
+import Pic from "./Pic";
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "./icons";
 import Link from "next/link";
@@ -37,7 +38,7 @@ export default function Companies() {
           <article key={c.id} className={`panel${i === active ? " on" : ""}`}>
             <div className="media">
               {c.media.type === "img" ? (
-                <img src={c.media.src} alt="" loading="lazy" />
+                <Pic src={c.media.src} sizes="(max-width: 900px) 100vw, 60vw" />
               ) : (
                 <video
                   ref={(el) => { videos.current[i] = el; }}

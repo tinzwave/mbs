@@ -1,3 +1,4 @@
+import Pic from "./Pic";
 import { Fragment } from "react";
 import Link from "next/link";
 import { Arrow, Mark } from "./icons";
@@ -22,8 +23,8 @@ export function Intro() {
           <p>Each company has its own team and services. All of them carry the MBS name.</p>
         </div>
         <div className="collage">
-          <img className="c1" src="/images/lagos.jpg" alt="Aerial view of a Nigerian waterfront city" loading="lazy" />
-          <img className="c2" src="/images/plans.jpg" alt="Architect drawing building plans" loading="lazy" />
+          <Pic className="c1" src="/images/lagos.jpg" alt="Aerial view of a Nigerian waterfront city" sizes="(max-width: 900px) 84vw, 45vw" />
+          <Pic className="c2" src="/images/plans.jpg" alt="Architect drawing building plans" sizes="(max-width: 900px) 50vw, 27vw" />
           <div className="c3"><Mark /></div>
         </div>
       </div>
@@ -44,7 +45,7 @@ export function Leadership() {
   return (
     <section className="lead-sec" id="leadership">
       <div className="wrap lgrid">
-        <div className="portrait"><img src="/images/ceo.jpg" alt="Chief Executive Officer of MBS Group" loading="lazy" /></div>
+        <div className="portrait"><Pic src="/images/ceo.jpg" alt="Chief Executive Officer of MBS Group" width={966} height={1152} sizes="(max-width: 900px) 100vw, 45vw" /></div>
         <div>
           <h2>The person at the centre of it all</h2>
           <p>Every MBS company answers to one vision, led by the Group&apos;s Chief Executive Officer. The goal is simple to say and takes years to do well. Build businesses that last, and let them change lives.</p>
@@ -59,7 +60,7 @@ export function Leadership() {
 export function FoundationBand() {
   return (
     <section className="found" id="foundation">
-      <img src="/images/children.jpg" alt="Smiling children gathered together" loading="lazy" />
+      <Pic src="/images/children.jpg" alt="Smiling children gathered together" />
       <div className="wrap">
         <div className="fcard">
           <h2>Giving back,<br />building better lives</h2>
@@ -75,7 +76,7 @@ export function FoundationBand() {
 export function CompanyCard({ c, wide }: { c: Company; wide?: boolean }) {
   return (
     <Link className={`cocard${wide ? " wide" : ""}`} href={`/companies/${c.id}`}>
-      <img src={c.media.type === "img" ? c.media.src : c.media.poster} alt="" loading="lazy" />
+      <Pic src={c.media.type === "img" ? c.media.src : c.media.poster} sizes={wide ? "(max-width: 700px) 100vw, 66vw" : "(max-width: 700px) 100vw, 33vw"} />
       <h2>{c.name}</h2>
       <p>{c.tag}</p>
       <span className="link">View company <Arrow /></span>
@@ -116,7 +117,7 @@ export function PageHero({ crumbs, title, text, image, video, children }: {
 }) {
   return (
     <section className="phero">
-      {video ? <LazyVideo src={video} poster={image} /> : <img src={image} alt="" />}
+      {video ? <LazyVideo src={video} poster={image} /> : <Pic src={image} hero />}
       <div className="shade"></div>
       <div className="wrap">
         <nav className="crumb" aria-label="Breadcrumb">

@@ -1,3 +1,4 @@
+import Pic from "@/components/Pic";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,7 +46,7 @@ export default async function ArticlePage({ params }: Props) {
               <span>{coName}</span><i aria-hidden="true">·</i><time dateTime={a.date}>{formatDate(a.date)}</time><i aria-hidden="true">·</i><span>{readMinutes(a)} min read</span>
             </p>
           </div>
-          <div className="wrap"><figure className="acover"><img src={a.image} alt="" /></figure></div>
+          <div className="wrap"><figure className="acover"><Pic src={a.image} sizes="(max-width: 1200px) 100vw, 1200px" hero /></figure></div>
         </header>
 
         <section className="aread">
