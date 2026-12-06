@@ -25,7 +25,7 @@ export type RegistrationRow = {
 
 export type BusinessRow = {
   id: string; created_at: string; slug: string; name: string; short_name: string; tagline: string;
-  about: string; services: string[]; image_url: string;
+  about: string; services: string[]; image_url: string; sort_order: number;
 };
 
 export type ArticleRow = {

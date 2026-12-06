@@ -1,12 +1,12 @@
-import Link from "next/link";
 import BusinessForm from "@/components/admin/BusinessForm";
+import { PageHead } from "@/components/admin/ui";
 
-export const metadata = { title: "Add a business" };
+export const metadata = { title: "Add business" };
 
 export default function NewBusiness() {
   return (
     <>
-      <header className="adm-head"><div><Link className="adm-back" href="/admin/businesses">← Businesses</Link><h1>Add a business</h1></div></header>
+      <PageHead title="Add business" back={["/admin/businesses", "Businesses"]} text="It goes live on the website as soon as you save." />
       <BusinessForm />
     </>
   );

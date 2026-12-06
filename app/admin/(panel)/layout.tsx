@@ -4,22 +4,23 @@ import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { logout } from "../actions";
 import AdminNav from "@/components/admin/AdminNav";
+import { Icon, Notice } from "@/components/admin/ui";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin();
   return (
-    <div className="adm-shell">
-      <aside className="adm-side">
-        <Link className="adm-brand" href="/admin"><Mark /><span><b>MBS Admin</b><small>Group of Companies</small></span></Link>
+    <div className="a-shell">
+      <aside className="a-side">
+        <Link className="a-brand" href="/admin"><Mark /><span><b>MBS Group</b><small>Admin panel</small></span></Link>
         <AdminNav />
-        <div className="adm-foot">
-          <Link href="/" target="_blank">View website ↗</Link>
-          <form action={logout}><button type="submit">Sign out</button></form>
+        <div className="a-sidefoot">
+          <Link href="/" target="_blank"><Icon name="external" size={16} />View website</Link>
+          <form action={logout}><button type="submit"><Icon name="out" size={16} />Sign out</button></form>
         </div>
       </aside>
-      <main className="adm-main" id="main">
+      <main className="a-main" id="main">
         {!db() && (
-          <p className="adm-warn">Supabase is not connected yet. Set <code>SUPABASE_URL</code> and <code>SUPABASE_SERVICE_ROLE_KEY</code> in Vercel, then redeploy. Until then nothing can be saved.</p>
+          <Notice kind="warn">The database is not connected. Add <code>SUPABASE_URL</code> and <code>SUPABASE_SERVICE_ROLE_KEY</code> in Vercel and redeploy. Until then nothing can be saved.</Notice>
         )}
         {children}
       </main>

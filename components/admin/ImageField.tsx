@@ -1,29 +1,36 @@
 "use client";
 import { useState } from "react";
+import { Icon } from "./ui";
 
 const MAX = 4 * 1024 * 1024;
 
-/** File input with a preview, and a size check before upload (the server limit is 4 MB). */
+/** Photo picker with a preview, and a size check before upload (the server limit is 4 MB). */
 export default function ImageField({ label, current, required }: { label: string; current?: string; required?: boolean }) {
   const [preview, setPreview] = useState(current);
+  const [name, setName] = useState("");
   const [err, setErr] = useState("");
   return (
-    <div className="adm-img">
-      <label htmlFor="image">{label}{required ? " *" : ""}</label>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {preview && <img src={preview} alt="" />}
-      <input
-        id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required={required}
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (!f) return;
-          if (f.size > MAX) { setErr("This photo is larger than 4 MB. Please choose a smaller one."); e.target.value = ""; return; }
-          setErr("");
-          setPreview(URL.createObjectURL(f));
-        }}
-      />
-      <small>{current ? "Choose a new file only if you want to replace the photo. " : ""}JPG, PNG or WebP, up to 4 MB. Wide (landscape) photos look best.</small>
-      {err && <p className="formerr">{err}</p>}
+    <div className="a-field">
+      <span className="a-label">{label}{required && <i> *</i>}</span>
+      <label className={`a-drop${preview ? " has" : ""}`}>
+        {preview
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img src={preview} alt="" />
+          : <span className="a-dropempty"><Icon name="image" size={26} /><b>Choose a photo</b></span>}
+        <input
+          name="image" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required={required}
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            if (f.size > MAX) { setErr("This photo is larger than 4 MB. Please choose a smaller one."); e.target.value = ""; return; }
+            setErr("");
+            setName(f.name);
+            setPreview(URL.createObjectURL(f));
+          }}
+        />
+      </label>
+      <small className="a-hint">{name ? <>Selected: {name}. </> : preview ? "Click the photo to replace it. " : ""}JPG, PNG or WebP, up to 4 MB. Landscape photos look best.</small>
+      {err && <p className="a-error">{err}</p>}
     </div>
   );
 }

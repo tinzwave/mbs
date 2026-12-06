@@ -56,7 +56,7 @@ export default function Companies({ companies }: { companies: Company[] }) {
             </h3>
             <div className="pbody" id={`p-${c.id}`}>
               <p className="ptag">{c.tag}</p>
-              <ul>{c.services.map((s) => <li key={s}>{s}</li>)}</ul>
+              <ul>{c.services.slice(0, 4).map((s) => <li key={s}>{s}</li>)}</ul>
               <Link className="link" href={`/companies/${c.id}`}>Explore {c.name} <Arrow /></Link>
             </div>
           </article>

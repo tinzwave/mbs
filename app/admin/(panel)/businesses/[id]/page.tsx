@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BusinessForm from "@/components/admin/BusinessForm";
+import DeleteButton from "@/components/admin/DeleteButton";
 import { getBusiness } from "@/lib/admin-data";
+import { deleteBusiness } from "../../../actions";
+import { Icon, PageHead } from "@/components/admin/ui";
 
 export const metadata = { title: "Edit business" };
 
@@ -10,8 +13,14 @@ export default async function EditBusiness({ params }: { params: Promise<{ id: s
   if (!b) notFound();
   return (
     <>
-      <header className="adm-head"><div><Link className="adm-back" href="/admin/businesses">← Businesses</Link><h1>Edit {b.name}</h1></div></header>
+      <PageHead title={b.name} back={["/admin/businesses", "Businesses"]}>
+        <Link className="a-btn" href={`/companies/${b.slug}`} target="_blank"><Icon name="eye" size={16} />View on website</Link>
+      </PageHead>
       <BusinessForm b={b} />
+      <section className="a-card a-danger">
+        <div><h2>Delete this business</h2><p>Removes it from the website menu, the Companies page and the homepage.</p></div>
+        <form action={deleteBusiness}><input type="hidden" name="id" value={b.id} /><DeleteButton what={b.name} label="Delete business" /></form>
+      </section>
     </>
   );
 }

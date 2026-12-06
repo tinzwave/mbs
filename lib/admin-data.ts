@@ -24,10 +24,18 @@ export async function countRegistrations(sinceDays?: number) {
   return count ?? 0;
 }
 
+export async function countRows(table: "businesses" | "articles") {
+  const s = db();
+  if (!s) return 0;
+  const { count, error } = await s.from(table).select("id", { count: "exact", head: true });
+  if (error) throw error;
+  return count ?? 0;
+}
+
 export async function listBusinesses(): Promise<BusinessRow[]> {
   const s = db();
   if (!s) return [];
-  const { data, error } = await s.from("businesses").select("*").order("created_at", { ascending: false });
+  const { data, error } = await s.from("businesses").select("*").order("sort_order").order("created_at");
   if (error) throw error;
   return data as BusinessRow[];
 }
@@ -42,7 +50,7 @@ export async function getBusiness(id: string): Promise<BusinessRow | null> {
 export async function listArticles(): Promise<ArticleRow[]> {
   const s = db();
   if (!s) return [];
-  const { data, error } = await s.from("articles").select("*").order("published_on", { ascending: false });
+  const { data, error } = await s.from("articles").select("*").order("published_on", { ascending: false }).order("created_at", { ascending: false });
   if (error) throw error;
   return data as ArticleRow[];
 }
@@ -53,6 +61,9 @@ export async function getArticleRow(id: string): Promise<ArticleRow | null> {
   const { data } = await s.from("articles").select("*").eq("id", id).maybeSingle();
   return data as ArticleRow | null;
 }
+
+export const shortDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { timeZone: "Africa/Lagos", day: "numeric", month: "short", year: "numeric" });
 
 export const when = (iso: string) =>
   new Date(iso).toLocaleString("en-GB", { timeZone: "Africa/Lagos", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });

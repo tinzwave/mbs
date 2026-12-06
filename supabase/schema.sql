@@ -23,7 +23,8 @@ create table if not exists businesses (
   tagline     text not null,
   about       text not null,
   services    text[] not null default '{}',
-  image_url   text not null
+  image_url   text not null,
+  sort_order  integer not null default 0
 );
 
 create table if not exists articles (
@@ -53,3 +54,6 @@ on conflict (id) do nothing;
 grant usage on schema public to service_role;
 grant select, insert, update, delete on registrations, businesses, articles to service_role;
 revoke all on registrations, businesses, articles from anon, authenticated;
+
+-- Added later (safe to run again): order of businesses in menus and lists.
+alter table businesses add column if not exists sort_order integer not null default 0;

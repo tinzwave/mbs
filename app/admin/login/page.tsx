@@ -8,13 +8,14 @@ export const metadata = { title: "Sign in" };
 export default async function LoginPage() {
   if (await isAdmin()) redirect("/admin");
   return (
-    <main className="adm-login">
-      <div className="adm-card">
-        <Mark />
-        <h1>MBS Admin</h1>
-        <p>Sign in to manage registrations, businesses and articles.</p>
+    <main className="a-login">
+      <div className="a-logincard">
+        <div className="a-loginbrand"><Mark /><span><b>MBS Group</b><small>Admin panel</small></span></div>
+        <h1>Sign in</h1>
+        <p>Manage class registrations, businesses and articles.</p>
         <LoginForm />
       </div>
+      <p className="a-loginfoot">© MBS Group of Companies</p>
     </main>
   );
 }

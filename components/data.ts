@@ -16,7 +16,7 @@ export type Company = {
   hero: string; // hero image for the detail page
   about: string;
   name: string;
-  custom?: boolean; // added from the admin panel (no video, no detail-page copy)
+  clip?: boolean; // has its own film clip (/videos/companies/<id>.mp4); false once the admin replaces the photo
   tag: string;
   services: string[];
   media: { type: "img"; src: string } | { type: "video"; src: string; poster: string };
