@@ -15,7 +15,8 @@ export type Company = {
   short: string;
   hero: string; // hero image for the detail page
   about: string;
-  name: (typeof COMPANY_NAMES)[number];
+  name: string;
+  custom?: boolean; // added from the admin panel (no video, no detail-page copy)
   tag: string;
   services: string[];
   media: { type: "img"; src: string } | { type: "video"; src: string; poster: string };

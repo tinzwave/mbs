@@ -4,7 +4,7 @@ import { Arrow } from "./icons";
 import { type Article, readMinutes, formatDate } from "./articles";
 import { getCompany } from "./data";
 
-export const categoryOf = (a: Article) => getCompany(a.company)?.short ?? "MBS Group";
+export const categoryOf = (a: Article) => a.category ?? getCompany(a.company)?.short ?? "MBS Group";
 
 export default function ArticleCard({ a, feature }: { a: Article; feature?: boolean }) {
   return (

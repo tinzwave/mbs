@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ArticleCard from "@/components/ArticleCard";
 import ArticleList from "@/components/ArticleList";
-import { sortedArticles } from "@/components/articles";
+import { getArticles } from "@/lib/content";
 import { PageHero, Cta } from "@/components/sections";
 
 export const metadata: Metadata = {
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: "Guides and insights from across MBS Group: property, solar, export, e-commerce, network marketing and giving back.",
 };
 
-export default function ArticlesPage() {
-  const [first, ...rest] = sortedArticles();
+export default async function ArticlesPage() {
+  const [first, ...rest] = await getArticles();
   return (
     <main id="main">
       <PageHero

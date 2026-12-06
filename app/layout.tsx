@@ -4,6 +4,8 @@ import { SvgDefs } from "@/components/icons";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/components/site";
+import { getCompanies } from "@/lib/content";
+import SiteOnly from "@/components/SiteOnly";
 import "./globals.css";
 
 const marcellus = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-marcellus", display: "swap" });
@@ -23,15 +25,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0a0908" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const companies = (await getCompanies()).map(({ id, name, tag }) => ({ id, name, tag }));
   return (
     <html lang="en" className={`${marcellus.variable} ${figtree.variable}`}>
       <body>
         <SvgDefs />
         <a className="skip" href="#main">Skip to content</a>
-        <Header />
+        <Header companies={companies} />
         {children}
-        <Footer />
+        <SiteOnly><Footer companies={companies} /></SiteOnly>
       </body>
     </html>
   );

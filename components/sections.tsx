@@ -5,6 +5,7 @@ import { Arrow, Mark } from "./icons";
 import CoLink from "./CoLink";
 import LazyVideo from "./LazyVideo";
 import { COMPANIES, SHORT_NAMES, type Company } from "./data";
+import { getCompanies } from "@/lib/content";
 
 export const WHY = [
   ["Expert guidance", "Professional advice for smarter real estate decisions."],
@@ -84,13 +85,14 @@ export function CompanyCard({ c, wide }: { c: Company; wide?: boolean }) {
   );
 }
 
-export function OtherCompanies({ except }: { except?: string }) {
+export async function OtherCompanies({ except }: { except?: string }) {
+  const companies = await getCompanies();
   return (
     <section className="others">
       <div className="wrap">
         <div className="head"><h2>{except ? "More from MBS Group" : "Our companies"}</h2><Link className="link" href="/companies">All companies <Arrow /></Link></div>
         <ul className="olist">
-          {COMPANIES.filter((c) => c.id !== except).map((c) => (
+          {companies.filter((c) => c.id !== except).map((c) => (
             <li key={c.id}>
               <Link href={`/companies/${c.id}`}><span><b>{c.name}</b><small>{c.tag}</small></span><Arrow /></Link>
             </li>

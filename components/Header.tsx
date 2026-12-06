@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Arrow, Mark } from "./icons";
-import { COMPANIES } from "./data";
+
+export type NavCompany = { id: string; name: string; tag: string };
 
 const LINKS = [
+  ["/real-estate-class", "Real Estate Class"],
   ["/companies/properties", "Properties"],
   ["/about", "About"],
   ["/media", "Media"],
@@ -13,7 +15,7 @@ const LINKS = [
   ["/companies/foundation", "Foundation"],
 ];
 
-export default function Header() {
+export default function Header({ companies }: { companies: NavCompany[] }) {
   const path = usePathname();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false); // mobile menu
@@ -38,6 +40,8 @@ export default function Header() {
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("click", onClick); };
   }, [dd]);
 
+  if (path.startsWith("/admin")) return null;
+
   const cur = (href: string) => (path === href || (href === "/articles" && path.startsWith("/articles/")) ? "page" : undefined);
   const inCompanies = path === "/companies" || (path.startsWith("/companies/") && !LINKS.some(([h]) => h === path));
 
@@ -57,7 +61,7 @@ export default function Header() {
             <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
           </button>
           <div className="ddm" id="ddm">
-            {COMPANIES.map((c) => (
+            {companies.map((c) => (
               <Link key={c.id} href={`/companies/${c.id}`} aria-current={cur(`/companies/${c.id}`)}>
                 <b>{c.name}</b><small>{c.tag}</small>
               </Link>

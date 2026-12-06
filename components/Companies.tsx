@@ -3,9 +3,11 @@ import Pic from "./Pic";
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "./icons";
 import Link from "next/link";
-import { COMPANIES, reducedMotion } from "./data";
+import { reducedMotion, type Company } from "./data";
 
-export default function Companies() {
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+
+export default function Companies({ companies }: { companies: Company[] }) {
   const [active, setActive] = useState(0);
   const [seen, setSeen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -30,11 +32,11 @@ export default function Companies() {
   return (
     <section className="companies" id="companies">
       <div className="wrap head">
-        <h2>Seven companies,<br />one name behind them</h2>
+        <h2>{WORDS[companies.length] ?? companies.length} companies,<br />one name behind them</h2>
         <p>Choose a company to see what it does.</p>
       </div>
       <div className="panels" ref={wrap}>
-        {COMPANIES.map((c, i) => (
+        {companies.map((c, i) => (
           <article key={c.id} className={`panel${i === active ? " on" : ""}`}>
             <div className="media">
               {c.media.type === "img" ? (

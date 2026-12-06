@@ -13,6 +13,7 @@ export type Article = {
   date: string; // YYYY-MM-DD
   image: string;
   body: Block[];
+  category?: string; // company short name, filled in by lib/content.ts
 };
 
 export const ARTICLES: Article[] = [

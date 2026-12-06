@@ -5,17 +5,17 @@ import { notFound } from "next/navigation";
 import { Arrow } from "@/components/icons";
 import CoLink from "@/components/CoLink";
 import ArticleCard, { categoryOf } from "@/components/ArticleCard";
-import { ARTICLES, getArticle, sortedArticles, readMinutes, formatDate } from "@/components/articles";
-import { getCompany, PHONE } from "@/components/data";
+import { readMinutes, formatDate } from "@/components/articles";
+import { PHONE } from "@/components/data";
+import { getArticles, getArticleBySlug, getCompanyBySlug } from "@/lib/content";
 import { Cta } from "@/components/sections";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-export const generateStaticParams = () => ARTICLES.map((a) => ({ slug: a.slug }));
+export const generateStaticParams = async () => (await getArticles()).map((a) => ({ slug: a.slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const a = getArticle((await params).slug);
+  const a = await getArticleBySlug((await params).slug);
   if (!a) return {};
   return {
     title: a.title,
@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const a = getArticle((await params).slug);
+  const a = await getArticleBySlug((await params).slug);
   if (!a) notFound();
-  const co = getCompany(a.company);
+  const co = await getCompanyBySlug(a.company);
   const coName = co?.name ?? "MBS Group";
-  const all = sortedArticles();
+  const all = await getArticles();
   const related = [...all.filter((x) => x.slug !== a.slug && x.company === a.company), ...all.filter((x) => x.slug !== a.slug && x.company !== a.company)].slice(0, 3);
 
   return (

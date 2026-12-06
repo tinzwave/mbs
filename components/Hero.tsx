@@ -69,8 +69,8 @@ export default function Hero() {
         <h1>One vision.<br />Many solutions.<br /><em>Endless impact.</em></h1>
         <p>MBS Group of Companies is seven businesses working from Port Harcourt to transform lives across Africa.</p>
         <div className="row">
-          <a className="btn" href="#companies">Explore our companies <Arrow /></a>
-          <a className="btn ghost" href="#contact">Talk to us</a>
+          <a className="btn" href="/real-estate-class">Register for real estate class <Arrow /></a>
+          <a className="btn ghost" href="#companies">Explore our companies</a>
         </div>
       </div>
       <div className="chaps wrap" aria-label="Companies shown in the video">

@@ -9,14 +9,17 @@ import { Intro, Band, Leadership, FoundationBand, WHY } from "@/components/secti
 import { PROPERTY_SERVICES, clipOf, posterOf } from "@/components/data";
 import LazyVideo from "@/components/LazyVideo";
 import LatestArticles from "@/components/LatestArticles";
+import { getCompanies } from "@/lib/content";
+import ClassBand from "@/components/ClassBand";
 
-export default function Home() {
+export default async function Home() {
+  const companies = await getCompanies();
   return (
     <>
       <Hero />
       <main id="main">
         <Intro />
-        <Companies />
+        <Companies companies={companies} />
 
         <section className="props" id="properties">
           <div className="wrap">
@@ -51,11 +54,12 @@ export default function Home() {
           </div>
         </section>
 
+        <ClassBand />
         <Band />
         <Leadership />
         <FoundationBand />
         <LatestArticles />
-        <Contact />
+        <Contact names={companies.map((c) => c.name)} />
       </main>
     </>
   );
