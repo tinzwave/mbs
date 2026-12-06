@@ -66,6 +66,16 @@ export const PROPERTY_SERVICES = [
   "Property legal services", "Architectural design",
 ];
 
+/** Office address, used across the site and for the map on the contact page. */
+export const ADDRESS = {
+  lines: ["2nd Floor, Good Morning Plaza", "Opposite Sobaz Filling Station, by Tank Flyover", "Rumukwurusi, Port Harcourt, Nigeria"],
+  oneLine: "2nd Floor, Good Morning Plaza, opposite Sobaz Filling Station by Tank Flyover, Rumukwurusi, Port Harcourt, Nigeria",
+  short: "Rumukwurusi, Port Harcourt",
+  // What the map shows. Google doesn't know Good Morning Plaza or Sobaz Filling Station by name, so this is the
+  // neighbourhood. For an exact pin, replace it with the office's coordinates, e.g. "4.8700,7.0400".
+  mapQuery: "Rumukwurusi, Port Harcourt, Rivers, Nigeria",
+};
+
 export const PHONE = { display: "0805 060 7719", tel: "+2348050607719", whatsapp: "2348050607719" };
 
 export const reducedMotion = () =>

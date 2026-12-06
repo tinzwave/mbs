@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Arrow } from "./icons";
 import { CO_EVENT } from "./CoLink";
-import { COMPANY_NAMES, PHONE } from "./data";
+import { ADDRESS, COMPANY_NAMES, PHONE } from "./data";
 
 export default function Contact({ names = COMPANY_NAMES as readonly string[] }: { names?: readonly string[] }) {
   const [co, setCo] = useState("MBS Group");
@@ -31,7 +31,7 @@ export default function Contact({ names = COMPANY_NAMES as readonly string[] }: 
           <p>Tell us which company you need and what you have in mind. Your message opens in WhatsApp, ready to send.</p>
           <dl>
             <div><dt>Call</dt><dd><a href={`tel:${PHONE.tel}`}>{PHONE.display}</a></dd></div>
-            <div><dt>Visit</dt><dd>Port Harcourt, Rivers State, Nigeria</dd></div>
+            <div><dt>Visit</dt><dd className="addr">{ADDRESS.lines.map((l) => <span key={l}>{l}</span>)}</dd></div>
           </dl>
         </div>
         <form id="form" onSubmit={submit}>

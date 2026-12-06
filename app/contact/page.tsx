@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Contact from "@/components/Contact";
 import { PageHero } from "@/components/sections";
 import { getCompanies } from "@/lib/content";
+import OfficeMap from "@/components/OfficeMap";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Talk to MBS Group of Companies in Port Harcourt. Call 0805 060 7719 or send a message on WhatsApp.",
+  description: "Visit MBS Group of Companies at Good Morning Plaza, Rumukwurusi, Port Harcourt, call 0805 060 7719 or send a message on WhatsApp.",
 };
 
 export default async function ContactPage() {
@@ -19,6 +20,7 @@ export default async function ContactPage() {
         image="/images/house-dusk.jpg"
       />
       <Contact names={names} />
+      <OfficeMap />
     </main>
   );
 }

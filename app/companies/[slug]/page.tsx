@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Arrow } from "@/components/icons";
 import CoLink from "@/components/CoLink";
 import LazyVideo from "@/components/LazyVideo";
-import { PHONE, clipOf, posterOf } from "@/components/data";
+import { ADDRESS, PHONE, clipOf, posterOf } from "@/components/data";
 import { DETAILS } from "@/components/details";
 import { getCompanies, getCompanyBySlug } from "@/lib/content";
 import { PageHero, OtherCompanies, Cta, WHY } from "@/components/sections";
@@ -61,7 +61,7 @@ export default async function CompanyPage({ params }: Props) {
               <dl>
                 <div><dt>Company</dt><dd>{c.name}</dd></div>
                 <div><dt>Part of</dt><dd>MBS Group of Companies</dd></div>
-                <div><dt>Based in</dt><dd>Port Harcourt, Rivers State</dd></div>
+                <div><dt>Based in</dt><dd>{ADDRESS.short}</dd></div>
                 {services.length > 0 && <div><dt>{isFoundation ? "Areas of work" : "Services"}</dt><dd>{services.length}</dd></div>}
                 <div><dt>Call</dt><dd><a href={`tel:${PHONE.tel}`}>{PHONE.display}</a></dd></div>
               </dl>
@@ -151,7 +151,7 @@ export default async function CompanyPage({ params }: Props) {
                 <p>Tell us what you need and the {c.name} team will take it from there.</p>
                 <dl>
                   <div><dt>Call</dt><dd><a href={`tel:${PHONE.tel}`}>{PHONE.display}</a></dd></div>
-                  <div><dt>Visit</dt><dd>Port Harcourt, Rivers State, Nigeria</dd></div>
+                  <div><dt>Visit</dt><dd className="addr">{ADDRESS.lines.map((l) => <span key={l}>{l}</span>)}</dd></div>
                 </dl>
                 <CoLink className="btn" co={c.name}>Message on WhatsApp <Arrow /></CoLink>
               </aside>

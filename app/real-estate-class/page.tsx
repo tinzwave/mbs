@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Arrow } from "@/components/icons";
 import RegisterForm from "@/components/RegisterForm";
 import { PageHero } from "@/components/sections";
-import { PHONE } from "@/components/data";
+import { ADDRESS, PHONE } from "@/components/data";
 
 export const metadata: Metadata = {
   title: "Register for Real Estate Class",
@@ -44,7 +44,7 @@ export default function ClassPage() {
             <p>It takes about two minutes. Fields marked * are required. Once you register, our team will reach out with the dates, venue and any fees.</p>
             <dl>
               <div><dt>Questions? Call</dt><dd><a href={`tel:${PHONE.tel}`}>{PHONE.display}</a></dd></div>
-              <div><dt>Location</dt><dd>Port Harcourt, Rivers State, Nigeria</dd></div>
+              <div><dt>Our office</dt><dd className="addr">{ADDRESS.lines.map((l) => <span key={l}>{l}</span>)}</dd></div>
             </dl>
           </div>
           <RegisterForm />
