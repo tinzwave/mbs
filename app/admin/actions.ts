@@ -2,10 +2,10 @@
 import { redirect } from "next/navigation";
 import { revalidatePath, updateTag } from "next/cache";
 import { db, BUCKET } from "@/lib/db";
-import { requireAdmin, passwordMatches, startSession, endSession, adminConfigured } from "@/lib/auth";
+import { requireAdmin, credentialsMatch, startSession, endSession, adminConfigured } from "@/lib/auth";
 import { CONTENT_TAG, getArticles, getCompanies } from "@/lib/content";
 
-export type FormState = { error?: string };
+export type FormState = { error?: string; email?: string };
 
 const str = (form: FormData, k: string, max = 500) => String(form.get(k) ?? "").trim().slice(0, max);
 
@@ -49,9 +49,9 @@ function needDb() {
 
 export async function login(_prev: FormState, form: FormData): Promise<FormState> {
   if (!adminConfigured()) return { error: "ADMIN_PASSWORD has not been set on the server yet." };
-  if (!passwordMatches(str(form, "password", 200))) {
+  if (!credentialsMatch(str(form, "email", 200), str(form, "password", 200))) {
     await new Promise((r) => setTimeout(r, 800)); // slows down guessing
-    return { error: "That password is not correct." };
+    return { error: "The email or password is not correct.", email: str(form, "email", 200) };
   }
   await startSession();
   redirect("/admin");

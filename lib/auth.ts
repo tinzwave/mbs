@@ -16,12 +16,21 @@ function same(a: string, b: string) {
 
 export const adminConfigured = () => Boolean(process.env.ADMIN_PASSWORD);
 
-/** Checks the password; compares hashes so the comparison takes the same time whatever is typed. */
-export function passwordMatches(input: string) {
+/** Admin email addresses allowed to sign in: ADMIN_EMAIL, comma-separated for more than one person. */
+const adminEmails = () =>
+  (process.env.ADMIN_EMAIL || "triplen811@gmail.com").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+
+/**
+ * Checks email and password together. Both are always checked, and compared as hashes, so the reply
+ * takes the same time and gives nothing away about which of the two was wrong.
+ */
+export function credentialsMatch(email: string, password: string) {
   const real = process.env.ADMIN_PASSWORD;
   if (!real) return false;
   const h = (s: string) => createHmac("sha256", "mbs-pw").update(s).digest("hex");
-  return same(h(input), h(real));
+  const emailOk = adminEmails().includes(email.trim().toLowerCase());
+  const passwordOk = same(h(password), h(real));
+  return emailOk && passwordOk;
 }
 
 export async function startSession() {

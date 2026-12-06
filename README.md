@@ -19,7 +19,7 @@ npm run build   # production build
 ## Real estate class, admin panel and email
 
 - Registration form: `/real-estate-class`. Each registration is saved in Supabase and emailed to `REGISTRATION_EMAIL`.
-- Admin panel: `/admin` (password = `ADMIN_PASSWORD`). See registrations (and download them as CSV), add/edit/delete businesses and articles.
+- Admin panel: `/admin` (sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`). See registrations (and download them as CSV), add/edit/delete businesses and articles.
 
 One-time setup:
 1. In Supabase, open SQL Editor and run `supabase/schema.sql`.

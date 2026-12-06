@@ -12,7 +12,7 @@ export default async function LoginPage() {
       <div className="adm-card">
         <Mark />
         <h1>MBS Admin</h1>
-        <p>Enter the admin password to manage registrations, businesses and articles.</p>
+        <p>Sign in to manage registrations, businesses and articles.</p>
         <LoginForm />
       </div>
     </main>
